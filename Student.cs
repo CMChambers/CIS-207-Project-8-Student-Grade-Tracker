@@ -4,8 +4,10 @@ namespace CIS207.Project8StudentGradeTracker
 {
     public class Student
     {
-        private string Name { get; }                        // the student name
-        private double[] Grades { get; }                    // the student grades array
+        private string Name                                 // the student name
+        { get; }
+        private double[] Grades                             // the student grades array
+        { get; }
 
         public Student(string name, double[] grades)        // constructor
         {

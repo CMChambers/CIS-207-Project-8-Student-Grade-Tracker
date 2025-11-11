@@ -7,36 +7,29 @@ namespace CIS207.Project8StudentGradeTracker
     public class GradeTracker
     {
         int gradeCount = 3;                                                                 // the number of grades to be collected
-
         private Student[] students;                                                         // the array of students
-
-
 
 
         public void CollectInput()                                                          // method to get input for the students array
         {
-            int studentCount = GetInput.AsInt("How many students?: ", 0, 100);              // get the number of students
+            int studentCount = GetInput.AsInt("How many students?", 0, 100);                // get the number of students
             students = new Student[studentCount];                                           // initialize the array with that count
 
-            string inputName;                                                               // string to store the inputted name
-            double[] inputGrades;                                                           // array to hold the inputted grades
 
-            for (int i = 0; i < students.Length; i++)
+            for (int i = 0; i < students.Length; i++)                                       // loop through students
             {
-                inputName = GetInput.AsString("Enter student name: ");
-                inputGrades = new double[gradeCount];
-
-                GetGradeInputs(inputGrades);
-                students[i] = new Student(inputName, inputGrades);
+                students[i] = new Student(
+                                        GetInput.AsString("Enter student name"),            // get input for name
+                                        GetGradeInputs(new double[gradeCount])              // get input for grades
+                                        );                                                  // create student with the inputs
             }
         }
 
-        private void GetGradeInputs(double[] tempArray)
+        private double[] GetGradeInputs(double[] grades)                                    // method to handle the loop for getting grade inputs
         {
-            for (int i = 0; i < gradeCount; i++)
-            {
-                tempArray[i] = GetInput.AsDouble($"Enter grade {i + 1}: ", 0, 100); //
-            }
+            for (int i = 0; i < grades.Length; i++)                                         // loop through each grade
+            { grades[i] = GetInput.AsDouble($"Enter grade #{i + 1}", 0, 100); }             // get grade input
+            return grades;                                                                  // return grades array
         }
 
         public void PrintReport()                                                           // method to print the results of the inputted values
