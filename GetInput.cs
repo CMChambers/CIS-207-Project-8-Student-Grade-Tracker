@@ -1,4 +1,5 @@
-﻿
+﻿// a class to handle getting cli input.
+
 namespace CIS207.Input
 {
     internal class GetInput
@@ -8,7 +9,7 @@ namespace CIS207.Input
         {
             while (true)
             {
-                Console.Write(prompt);
+                Console.Write($"{prompt}: ");
                 string input = Console.ReadLine() ?? "";
 
                 if (int.TryParse(input, out int value))
@@ -36,7 +37,7 @@ namespace CIS207.Input
         {
             while (true)
             {
-                Console.Write(prompt);
+                Console.Write($"{prompt}: ");
                 string input = Console.ReadLine() ?? "";
 
                 if (double.TryParse(input, out double value))
@@ -64,7 +65,7 @@ namespace CIS207.Input
         {
             while (true)
             {
-                Console.Write(prompt);
+                Console.Write($"{prompt}: ");
                 string input = Console.ReadLine() ?? "";
 
                 if (decimal.TryParse(input, out decimal value))
@@ -92,7 +93,7 @@ namespace CIS207.Input
         {
             while (true)
             {
-                Console.Write(prompt);
+                Console.Write($"{prompt}: ");
                 string input = Console.ReadLine() ?? "";
 
                 if (!string.IsNullOrWhiteSpace(input))
