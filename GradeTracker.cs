@@ -1,25 +1,25 @@
-﻿using CIS207.Input;
-using System;
-using static System.Net.Mime.MediaTypeNames;
+﻿// the grade tracker class.  holds a student array, and a hard coded count of the number of grades to be collected
+
+using CIS207.Input;                                                                         // get access to the input handling
 
 namespace CIS207.Project8StudentGradeTracker
 {
     public class GradeTracker
     {
-        int gradeCount = 3;
+        int gradeCount = 3;                                                                 // the number of grades to be collected
 
-        private Student[] students;
-
-
+        private Student[] students;                                                         // the array of students
 
 
-        public void CollectInput()
+
+
+        public void CollectInput()                                                          // method to get input for the students array
         {
-            int studentCount = GetInput.AsInt("How many students?: ", 0, 100);
-            students = new Student[studentCount];
+            int studentCount = GetInput.AsInt("How many students?: ", 0, 100);              // get the number of students
+            students = new Student[studentCount];                                           // initialize the array with that count
 
-            string inputName;
-            double[] inputGrades;
+            string inputName;                                                               // string to store the inputted name
+            double[] inputGrades;                                                           // array to hold the inputted grades
 
             for (int i = 0; i < students.Length; i++)
             {
@@ -35,75 +35,76 @@ namespace CIS207.Project8StudentGradeTracker
         {
             for (int i = 0; i < gradeCount; i++)
             {
-                tempArray[i] = GetInput.AsDouble($"Enter grade {i + 1}: ", 0, 100);
+                tempArray[i] = GetInput.AsDouble($"Enter grade {i + 1}: ", 0, 100); //
             }
         }
 
-        public void PrintReport()
+        public void PrintReport()                                                           // method to print the results of the inputted values
         {
-            PrintHeader("Student Grade Averages");
+            PrintHeader("Student Grade Averages");                                          // print header for student averages section
+            foreach (Student currentStudent in students)                                    // loop though students
+            { PrintStudent(currentStudent); }                                               // print each student
 
-            foreach (Student currentStudent in students)
+            PrintHeader("Top Student");                                                     // print header for top student section
+            PrintStudent(FindTopStudent());                                                 // find top student and print that
+
+            PrintHeader("Lowest Student");                                                  // print header for lowest student section
+            PrintStudent(FindLowestStudent());                                              // find lowest student and print that
+        }
+
+
+        private void PrintHeader(string text)                                               // method to print a header with a given string
+        {
+            int totalWidth = 50;                                                            // the width of the formatted area
+            char frameCharacter = '-';                                                      // the frame character
+            int frameCount = (totalWidth - text.Length - 2) / 2;                            // find the number of frame characters needed. -2 for spaces around text
+            string frame = new string(frameCharacter, Math.Max(0, frameCount));             // make a string of those characters for the padding/frame
+
+            Console.Write($"{frame} {text} {frame}");                                       // print the frame and the given string
+
+            if ((totalWidth - text.Length) % 2 != 0)                                        // if the frame counts aren't even
+            { Console.Write(frameCharacter); }                                              // add an extra frame character
+
+            Console.WriteLine();                                                            // carriage return
+        }
+
+        private void PrintStudent(Student student)                                          // method to print info for a given student
+        {
+            Console.WriteLine($"{student.GetName()}{":",30} {student.GetAverage(),5:F2}");  // print formatted string of name and average
+        }
+
+        public Student FindTopStudent()                                                     // method to return the student with the top average
+        {
+            Student topStudent = students[0];                                               // initialize tracker for the top student
+            double topAverage = topStudent.GetAverage();                                    // initialize tracker for the top average
+
+            for (int i = 0; i < students.Length; i++)                                       // loop through each student
             {
-                PrintStudent(currentStudent);
-            }
-
-            PrintHeader("Top Student");
-            PrintStudent(FindTopStudent());
-
-            PrintHeader("Lowest Student");
-            PrintStudent(FindLowestStudent());
-        }
-
-
-        private void PrintHeader(string text)
-        {
-            int totalWidth = 50;
-            int padding = (totalWidth - text.Length - 2) / 2; // -2 for spaces around text
-            string dashes = new string('-', Math.Max(0, padding));
-
-            Console.Write($"{dashes} {text} {dashes}");
-
-            // Add one dash if odd width difference
-            if ((totalWidth - text.Length) % 2 != 0)
-                Console.Write("-");
-
-            Console.WriteLine();
-        }
-
-        private void PrintStudent(Student student)
-        {
-            Console.WriteLine($"{student.GetName()}{":",30} {student.GetAverage(),5:F2}");
-        }
-
-        public Student FindTopStudent()
-        {
-            Student result = new Student("", [0, 0, 0]);
-
-            for (int i = 0; i < students.Length; i++)
-            {
-                double currentAverageGrade = students[i].GetAverage();
-                if (currentAverageGrade > result.GetAverage())
+                double currentAverage = students[i].GetAverage();                           // get the students average
+                if (currentAverage > topAverage)                                            // compare it to the tracker average
                 {
-                    result = students[i];
+                    topAverage = currentAverage;                                            // if better, store the current average in the tracker
+                    topStudent = students[i];                                               // store the current student in the tracker
                 }
             }
-            return result;
+            return topStudent;                                                              // return the student in the tracker at the end of the loop
         }
 
-        public Student FindLowestStudent()
+        public Student FindLowestStudent()                                                  // method to return the student with the lowest average
         {
-            Student result = students[0];
+            Student lowestStudent = students[0];                                            // initialize tracker for the lowest student
+            double lowestAverage = lowestStudent.GetAverage();                              // initialize tracker for the lowest average
 
-            for (int i = 0; i < students.Length; i++)
+            for (int i = 0; i < students.Length; i++)                                       // loop through each student
             {
-                double currentAverageGrade = students[i].GetAverage();
-                if (currentAverageGrade < result.GetAverage())
+                double currentAverage = students[i].GetAverage();                           // get the students average
+                if (currentAverage < lowestAverage)                                         // compare it to the tracker average
                 {
-                    result = students[i];
+                    lowestAverage = currentAverage;                                         // if better, store the current average in the tracker
+                    lowestStudent = students[i];                                            // store the current student in the tracker
                 }
             }
-            return result;
+            return lowestStudent;                                                           // return the student in the tracker at the end of the loop
         }
     }
 }
